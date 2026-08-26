@@ -1,0 +1,22 @@
+#这是不够充分的半成品
+车间/
+# VSCode 配置（排除所有层级的 .vscode 文件夹）
+.vscode/
+**/.vscode/
+
+# 编译产物
+*.exe
+*.pdb
+*.obj
+*.ilk
+*.dll
+*.lib
+
+# Python 编译产物
+*.pyc
+__pycache__/
+
+# 其他临时文件
+*.log
+*.tmp
+.DS_Store
