@@ -90,10 +90,10 @@ Down::Send("{Blind}^{PgDn}")
 ,{name:"p8",xrate:-1.82367,yrate:-0.279739,x:0,y:0,按键:"0",页面自动切换:-1}]
 
 
-战斗:=[{name:"攻击",xrate:0.49652,yrate:0.853595,x:0,y:0,按键:"0",页面自动切换:-1}
-,{name:"防御",xrate:0.49652,yrate:0.937255,x:0,y:0,按键:"0",页面自动切换:-1}
-,{name:"逃跑",xrate:0.49652,yrate:0.937255,x:0,y:0,按键:"0",页面自动切换:-1}
-,{name:"技能",xrate:0.49652,yrate:0.937255,x:0,y:0,按键:"0",页面自动切换:-1}]
+战斗:=[{name:"开枪",xrate:0.953596,yrate:0.979085,x:0,y:0,按键:"c",页面自动切换:-1}
+,{name:"逃跑",xrate:0.283063,yrate:1.11765,x:0,y:0,按键:"d",页面自动切换:-1}
+,{name:"攻击",xrate:0.283063,yrate:0.913725,x:0,y:0,按键:"a",页面自动切换:-1}
+,{name:"切换状态",xrate:0.49652,yrate:0.839216,x:0,y:0,按键:"w",页面自动切换:-1}]
 
 ; 将相对位置（0~1）还原为绝对坐标
 RestorePos(item, window) {
@@ -137,15 +137,7 @@ change_mode(new_page) {
     ToolTip "切换到页面: " new_page
     SetTimer () => ToolTip(), -1000
 }
-^1::change_mode.Bind(1)  ; Ctrl+1 切换到页面 1
-^2::change_mode.Bind(2)  ; Ctrl+2 切换到页面 2
-^3::change_mode.Bind(3)  ; Ctrl+3 切换到页面 3
-^4::change_mode.Bind(4)  ; Ctrl+4 切换到页面 4
-^5::change_mode.Bind(5)  ; Ctrl+5 切换到页面 5
-^6::change_mode.Bind(6)  ; Ctrl+6 切换到页面 6
-^7::change_mode.Bind(7)  ; Ctrl+7 切换到页面 7
-^8::change_mode.Bind(8)  ; Ctrl+8 切换到页面 8
-^9::change_mode.Bind(9)  ; Ctrl+9 切换到页面 9
+
 ; 3. 定义 ClickAndChange（它调用了 change_mode，但 change_mode 已经定义了）
 ClickAndChange(x, y, pageSwitch, *) {
     Click(x, y)
@@ -172,3 +164,30 @@ UnregisterPageHotkeys(pageIndex) {
 }
 RegisterPageHotkeys(index_of_页面)
 
+^1::{
+    change_mode(1)
+}  ; Ctrl+1 切换到页面 1 主菜单
+^2::{
+    change_mode(2)
+}  ; Ctrl+2 切换到页面 2 首页
+^3::{
+    change_mode(3)
+}  ; Ctrl+3 切换到页面 3 制进
+^4::{
+    change_mode(4)
+}  ; Ctrl+4 切换到页面 4 商店
+^5::{
+    change_mode(5)
+}  ; Ctrl+5 切换到页面 5 面板
+^6::{
+    change_mode(6)
+}  ; Ctrl+6 切换到页面 6 战斗
+^7::{
+    change_mode(7)
+}  ; Ctrl+7 切换到页面 7 未完待续......
+^8::{
+    change_mode(8)
+}  ; Ctrl+8 切换到页面 8
+^9::{
+    change_mode(9)
+}  ; Ctrl+9 切换到页面 9
